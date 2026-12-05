@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After publishing on GitHub Pages, replace USERNAME and REPO with your real GitHub Pages URL:
+Sitemap: https://USERNAME.github.io/REPO/sitemap.xml

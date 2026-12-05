@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VigyanLab Physics Unit Test Runner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #FFF8EC; color: #2B2420; padding: 2rem; max-width: 860px; margin: auto; }
+    .pass { color: #3E9B4F; font-weight: 700; }
+    .fail { color: #E2553B; font-weight: 700; }
+    li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <h1>VigyanLab — Pure Physics Unit Tests</h1>
+  <p id="summary">Running...</p>
+  <ol id="list"></ol>
+  <script type="module">
+    import { runAllPhysicsTests } from './physics.test.mjs';
+    const results = runAllPhysicsTests();
+    const passed = results.filter(r => r.pass).length;
+    document.getElementById('summary').textContent = `${passed} / ${results.length} tests passed`;
+    document.getElementById('list').innerHTML = results.map(r =>
+      `<li class="${r.pass ? 'pass' : 'fail'}">${r.pass ? 'PASS' : 'FAIL'}: ${r.name} ${r.pass ? '' : r.detail}</li>`
+    ).join('');
+  </script>
+</body>
+</html>
